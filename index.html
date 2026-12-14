@@ -417,7 +417,8 @@ const DATA = {
     {id:"hum42", name:T("מדעי הרוח, בניין 42, גוש 2","العلوم الإنسانية، مبنى 42، كتلة 2","Humanities, Building 42, Block 2"), note:T("גוש 2, קומה 5","كتلة 2، طابق 5","Block 2, Floor 5")},
     {id:"buber", name:T("בובר","بوبر","Buber")},
     {id:"rot", name:T("בית הספר לתלמידים מחו״ל ע״ש רוטברג","مدرسة روتبرغ الدولية","Rothberg International School")},
-    {id:"park", name:T("הגעה ברכב","الوصول بالسيارة","Arriving by car")}
+    {id:"park", name:T("הגעה ברכב","الوصول بالسيارة","Arriving by car")},
+    {id:"walk", name:T("הגעה ברגל","الوصول سيرًا على الأقدام","Arriving on foot")}
   ],
   rooms: [
     {plate:"220", floor:"2", bldg:"52", area:"sw"}, {plate:"224", floor:"2", bldg:"52", area:"sw"},
@@ -435,7 +436,8 @@ const DATA = {
     {plate:"200", accTip:T("המסלול הנגיש ארוך יחסית ועובר בחניון. הולכים בצד ובזהירות. מתאים גם לאולם בובר 202.","المسار المتاح طويل نسبيًا ويمر عبر موقف سيارات. امشوا على الجانب وبحذر. يناسب أيضًا قاعة بوبر 202.","The step-free route is fairly long and goes through a parking garage. Keep to the side and take care. It also works for Buber Hall 202."), bldg:"67", floor:"2", photo:"img/buber/8_d200.jpg", area:"buber", label:T("בובר 200","بوبر 200","Buber 200")},
     {plate:"101", accTip:T("המסלול הנגיש ארוך יחסית ועובר בחניון. הולכים בצד ובזהירות.","المسار المتاح طويل نسبيًا ويمر عبر موقف سيارات. امشوا على الجانب وبحذر.","The step-free route is fairly long and goes through a parking garage. Keep to the side and take care."), bldg:"74", area:"rot", alias:"רוטברג חול rothberg روتبرغ"},
     {plate:"102", accTip:T("המסלול הנגיש ארוך יחסית ועובר בחניון. הולכים בצד ובזהירות.","المسار المتاح طويل نسبيًا ويمر عبر موقف سيارات. امشوا على الجانب وبحذر.","The step-free route is fairly long and goes through a parking garage. Keep to the side and take care."), bldg:"74", area:"rot", photo:"img/rot/7_doors.jpg", alias:"רוטברג חול rothberg روتبرغ"},
-    {plate:"P4", area:"park", link:"parking", label:T("חניון מדעי הרוח (4) לבית הספר","موقف العلوم الإنسانية (4) إلى الكلية","Humanities Parking (4) to the School"), alias:"חניה חניון רכב parking car waze موقف سيارة", tip:T("ב-Waze מנווטים ל\"חניון מדעי הרוח (4), האוניברסיטה העברית, הר הצופים\". הכניסה לחניון ברכב רק עם אישור כניסה שהתקבל מראש.","في Waze انتقلوا إلى \"موقف العلوم الإنسانية (4)، الجامعة العبرية، جبل المشارف\". الدخول بالسيارة فقط بتصريح دخول مسبق.","In Waze, navigate to \"Humanities Parking (4), Hebrew University, Mount Scopus\". Car entry requires a permit arranged in advance.")}
+    {plate:"P4", area:"park", link:"parking", waze:true, label:T("חניון מדעי הרוח (4) לבית הספר","موقف العلوم الإنسانية (4) إلى الكلية","Humanities Parking (4) to the School"), alias:"חניה חניון רכב parking car waze موقف سيارة", tip:T("ב-Waze מנווטים ל\"חניון מדעי הרוח (4), האוניברסיטה העברית, הר הצופים\". הכניסה לחניון ברכב רק עם אישור כניסה שהתקבל מראש.","في Waze انتقلوا إلى \"موقف العلوم الإنسانية (4)، الجامعة العبرية، جبل المشارف\". الدخول بالسيارة فقط بتصريح دخول مسبق.","In Waze, navigate to \"Humanities Parking (4), Hebrew University, Mount Scopus\". Car entry requires a permit arranged in advance.")},
+    {plate:"G1", area:"walk", link:"gate1", label:T("משער 1 (שער רגלי) לבית הספר","من البوابة 1 (بوابة المشاة) إلى الكلية","From Gate 1 (pedestrian gate) to the School"), alias:"שער 1 רגלי הליכה ברגל כניסה gate walk foot بوابة مشي", tip:T("הכניסה בשער 1 רק עם אישור כניסה רגלי שהוסדר מבעוד מועד. בשער מציגים תעודה מזהה.","الدخول من البوابة 1 فقط بتصريح دخول للمشاة يتم ترتيبه مسبقًا. عند البوابة يجب إبراز بطاقة الهوية.","Entry through Gate 1 requires a pedestrian entry permit arranged in advance. Show your ID at the gate.")}
   ]
 };
 
@@ -593,6 +595,19 @@ ROUTES["P4"] = {from:T("הכניסה לחניון מדעי הרוח (4)","مدخ
   S(PK("09_maiersdorf"), "פונים ימינה ומחפשים חנייה בסמוך לכניסה למעליות (דלתות הזכוכית האוטומטיות).", "انعطفوا يمينًا وابحثوا عن موقف قريب من المدخل إلى المصاعد (الأبواب الزجاجية الأوتوماتيكية).", "Turn right and look for a parking space near the entrance to the elevators (the automatic glass doors)."),
   S(PK("10_entrance"), "נכנסים בכניסה עם העציץ והשלט של בית הספר לעבודה סוציאלית.", "ادخلوا من المدخل ذي النبتة ولافتة كلية الخدمة الاجتماعية.", "Go in at the entrance with the plant and the School of Social Work sign."),
   A(PK("11_lifts"), "עולים במעלית: לקומה 3 למסדרון בית הספר, או לקומה 4 למשרדי ההנהלה.", "اصعدوا بالمصعد: إلى الطابق 3 لممر الكلية، أو إلى الطابق 4 لمكاتب الإدارة.", "Take the elevator: Floor 3 for the school corridor, or Floor 4 for the administration offices.")]};
+/* שער 1 (רגלי) → פורום → מסדרון משפטים → בית מאירסדורף → בית הספר */
+const G1 = n => `img/gate1/${n}.jpg`;
+ROUTES["G1"] = {from:T("שער 1 (השער הרגלי)","البوابة 1 (بوابة المشاة)","Gate 1 (the pedestrian gate)"), steps:[
+  S(G1("00"), "עוברים בשער הכניסה הרגלי. יש להסדיר אישור כניסה רגלי מבעוד מועד ולהציג תעודה מזהה. אחרי השער הולכים על המדרכה לאורך הכביש.", "مرّوا عبر بوابة دخول المشاة. يجب ترتيب تصريح دخول للمشاة مسبقًا وإبراز بطاقة الهوية. بعد البوابة امشوا على الرصيف بمحاذاة الشارع.", "Go through the pedestrian entrance gate. Arrange a pedestrian entry permit in advance and show your ID. After the gate, walk on the sidewalk along the road."),
+  S(G1("01"), "ממשיכים ישר לאורך הכביש.", "استمروا مباشرة بمحاذاة الشارع.", "Keep straight along the road."),
+  S(G1("02"), "ממשיכים ישר אל המעבר שמתחת לבניין (השלט \"11–27 · 31–53\").", "استمروا مباشرة إلى الممر تحت المبنى (اللافتة \"11–27 · 31–53\").", "Keep straight into the passage under the building (the \"11–27 · 31–53\" sign)."),
+  S(G1("03"), "נכנסים לפורום בדלתות הזכוכית.", "ادخلوا إلى الفوروم عبر الأبواب الزجاجية.", "Enter the Forum through the glass doors."),
+  S(G1("04"), "חוצים את הפורום עד הצד השני.", "اعبروا الفوروم حتى الجهة الأخرى.", "Cross the Forum to the other side."),
+  S(G1("05"), "הולכים במסדרון משפטים עד סופו.", "امشوا في ممر الحقوق حتى نهايته.", "Walk along the Law corridor to its end."),
+  S(G1("06"), "בסוף המסדרון יוצאים החוצה.", "في نهاية الممر اخرجوا إلى الخارج.", "At the end of the corridor, go outside."),
+  S(G1("07"), "נכנסים לבניין בכניסה של בית מאירסדורף.", "ادخلوا المبنى من مدخل بيت مايرسدورف.", "Enter the building at the Maiersdorf House entrance."),
+  S(G1("08"), "הולכים ישר לאורך המסדרון.", "امشوا مباشرة على طول الممر.", "Walk straight along the corridor."),
+  A(G1("09"), "זו הכניסה הראשית של בית הספר לעבודה סוציאלית.", "هذا هو المدخل الرئيسي لكلية الخدمة الاجتماعية.", "This is the main entrance of the School of Social Work.")]};
 const STAIRS_TIP = T("אפשר גם במדרגות: דלת הזכוכית עם השלט הירוק \"לקומות 2, 3, 4, 5 · בניין 52\".",
   "يمكن أيضًا استخدام الدرج: الباب الزجاجي الذي عليه اللافتة الخضراء \"إلى الطوابق 2، 3، 4، 5 · مبنى 52\".",
   "You can also take the stairs: the glass door with the green sign \"To floors 2, 3, 4, 5 · Building 52\".");
@@ -783,7 +798,8 @@ function renderRoom(){
   const tip = (a11y && r.accTip) ? r.accTip : (a11y && r.tip === STAIRS_TIP) ? null : r.tip;
   $("rTip").hidden = !tip; $("rTip").textContent = tip ? tr(tip) : "";
   $("rLinks").hidden = !r.link; $("shareMsg").hidden = true;
-  if (r.link) $("wazeBtn").href = "https://waze.com/ul?q=" + encodeURIComponent("חניון מדעי הרוח הר הצופים") + "&navigate=yes";
+  $("wazeBtn").hidden = !r.waze;
+  if (r.waze) $("wazeBtn").href = "https://waze.com/ul?q=" + encodeURIComponent("חניון מדעי הרוח הר הצופים") + "&navigate=yes";
   $("rFig").hidden = !r.photo;
   if (r.photo) { $("rImg").src = r.photo; $("rImg").alt = tr(UI.doorAlt(titleOf(r).he ? titleOf(r) : T(titleOf(r),titleOf(r),titleOf(r)))); }
   const rt = activeRoute(r);
